@@ -11,6 +11,7 @@ Generates 6 figures from verified CSV/NPZ outputs in results/:
 """
 from __future__ import annotations
 import os
+import shutil
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -18,7 +19,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.collections import PolyCollection
+from matplotlib.ticker import AutoMinorLocator
 from matplotlib.tri import Triangulation
+from mpl_toolkits.axes_grid1 import make_axes_locatable
 from scipy.interpolate import griddata
 
 from src.params import ClassHCementParams
@@ -29,30 +32,79 @@ ROOT = os.path.dirname(os.path.dirname(__file__))
 RESULTS_DIR = os.path.join(ROOT, "results")
 FIGURES_DIR = os.path.join(ROOT, "figures")
 
-plt.rcParams.update({
-    "font.family": "serif",
-    "font.serif": ["Times New Roman", "DejaVu Serif", "Liberation Serif"],
-    "mathtext.fontset": "stix",
-    "font.size": 9.5,
-    "axes.titlesize": 10.0,
-    "axes.labelsize": 9.5,
-    "xtick.labelsize": 8.5,
-    "ytick.labelsize": 8.5,
-    "legend.fontsize": 8.0,
-    "axes.linewidth": 0.8,
-    "lines.linewidth": 1.6,
-    "savefig.dpi": 600,
-    "pdf.fonttype": 42,
-    "ps.fonttype": 42,
-})
+# Okabe-Ito / Paul Tol colorblind-safe palette (harmonized with baseline phase-field suite)
+PALETTE = [
+    "#0072B2",  # 0: Deep scientific blue
+    "#D55E00",  # 1: Vermilion
+    "#009E73",  # 2: Bluish green
+    "#CC79A7",  # 3: Reddish purple
+    "#E69F00",  # 4: Amber
+    "#56B4E9",  # 5: Sky blue
+    "#8C564B",  # 6: Warm brown
+    "#222222",  # 7: Charcoal
+]
 
-# Colorblind-safe scientific palette
-C_NAVY = "#1B365D"
-C_TEAL = "#0E7C7B"
-C_AMBER = "#D97706"
-C_CRIMSON = "#B91C1C"
-C_SLATE = "#475569"
-C_PURPLE = "#6D28D9"
+C_NAVY = PALETTE[0]
+C_TEAL = PALETTE[2]
+C_AMBER = PALETTE[4]
+C_CRIMSON = PALETTE[1]
+C_SLATE = PALETTE[7]
+C_PURPLE = PALETTE[3]
+
+
+def apply_pub_style() -> None:
+    """Apply SciencePlots ['science', 'notebook', 'grid'] + built-in fallback for crisp 600-DPI plots."""
+    try:
+        import scienceplots  # noqa: F401
+    except ImportError:
+        pass
+
+    if "science" in plt.style.available:
+        styles = ["science", "notebook", "grid"]
+        if not shutil.which("latex") and "no-latex" in plt.style.available:
+            styles.append("no-latex")
+        plt.style.use(styles)
+
+    plt.rcParams.update({
+        "text.usetex": False,
+        "font.family": "serif",
+        "font.serif": ["Times New Roman", "DejaVu Serif", "Liberation Serif"],
+        "mathtext.fontset": "stix",
+        "font.size": 9.5,
+        "axes.titlesize": 10.0,
+        "axes.labelsize": 9.5,
+        "axes.linewidth": 0.85,
+        "axes.axisbelow": True,
+        "xtick.labelsize": 8.5,
+        "ytick.labelsize": 8.5,
+        "xtick.direction": "in",
+        "ytick.direction": "in",
+        "xtick.top": True,
+        "ytick.right": True,
+        "xtick.major.size": 4.2,
+        "ytick.major.size": 4.2,
+        "xtick.minor.size": 2.2,
+        "ytick.minor.size": 2.2,
+        "xtick.minor.visible": True,
+        "ytick.minor.visible": True,
+        "grid.color": "#94A3B8",
+        "grid.linestyle": "--",
+        "grid.linewidth": 0.45,
+        "grid.alpha": 0.42,
+        "legend.fontsize": 8.0,
+        "legend.frameon": True,
+        "legend.framealpha": 0.94,
+        "legend.edgecolor": "#CBD5E1",
+        "lines.linewidth": 1.8,
+        "savefig.dpi": 600,
+        "savefig.bbox": "tight",
+        "savefig.pad_inches": 0.04,
+        "pdf.fonttype": 42,
+        "ps.fonttype": 42,
+    })
+
+
+apply_pub_style()
 
 
 def _save(fig: plt.Figure, stem: str) -> None:
@@ -291,26 +343,32 @@ def plot_fig2_validation() -> None:
 
 
 def _plot_annular_field(ax, coords_mm, elems_cem, val_node, cmap, vmin, vmax, title, cbar_label):
-    """Plot a 2D nodal scalar field on the cement sheath quarter-annulus."""
-    # Triangulate each Q1 cement element into two triangles for exact smooth shading
+    """Plot a 2D nodal scalar field on the cement sheath quarter-annulus with smooth Gouraud shading."""
     t1 = elems_cem[:, [0, 1, 2]]
     t2 = elems_cem[:, [0, 2, 3]]
     tris = np.vstack([t1, t2])
     triang = Triangulation(coords_mm[:, 0], coords_mm[:, 1], tris)
-    tcf = ax.tripcolor(triang, val_node, shading="gouraud", cmap=cmap, vmin=vmin, vmax=vmax)
+    tcf = ax.tripcolor(triang, np.clip(val_node, vmin, vmax), shading="gouraud", cmap=cmap, vmin=vmin, vmax=vmax, rasterized=True)
     # Draw casing inner & rock outer arcs
-    th = np.linspace(0, 0.5 * np.pi, 100)
+    th = np.linspace(0, 0.5 * np.pi, 120)
     ax.plot(88.9 * np.cos(th), 88.9 * np.sin(th), "k-", lw=1.0)
     ax.plot(114.3 * np.cos(th), 114.3 * np.sin(th), "k-", lw=1.0)
     ax.set_aspect("equal")
     ax.set_xlim(62, 118)
     ax.set_ylim(-2, 54)
+    ax.grid(False)
+    ax.xaxis.set_minor_locator(AutoMinorLocator())
+    ax.yaxis.set_minor_locator(AutoMinorLocator())
     ax.set_xlabel("$x$ [mm]")
     ax.set_ylabel("$y$ [mm]")
-    ax.set_title(title, fontsize=9.0, fontweight="bold")
-    cb = plt.colorbar(tcf, ax=ax, fraction=0.046, pad=0.03)
-    cb.set_label(cbar_label, fontsize=8.0)
-    cb.ax.tick_params(labelsize=7.5)
+    ax.set_title(title, fontsize=9.2, fontweight="bold", pad=6)
+    divider = make_axes_locatable(ax)
+    cax = divider.append_axes("right", size="5.2%", pad=0.06)
+    cb = plt.colorbar(tcf, cax=cax)
+    cb.ax.grid(False)
+    cb.set_label(cbar_label, fontsize=8.0, labelpad=3.5)
+    cb.ax.tick_params(labelsize=7.5, direction="in", length=3.0, width=0.7)
+    cb.outline.set_linewidth(0.75)
 
 
 def plot_fig3_2d_fields() -> None:
@@ -319,23 +377,23 @@ def plot_fig3_2d_fields() -> None:
     coords_mm = data["coords"] * 1e3
     elems_cem = data["elems"][data["is_cement_elem"]]
 
-    fig, axes = plt.subplots(2, 3, figsize=(11.6, 6.4), gridspec_kw={"wspace": 0.35, "hspace": 0.34})
+    fig, axes = plt.subplots(2, 3, figsize=(12.0, 6.6), gridspec_kw={"wspace": 0.36, "hspace": 0.34})
 
-    # Row 1: Closed scCO2 (Self-Sealing / Carbonation)
+    # Row 1: Closed scCO2 (Self-Sealing / Carbonation) — Paper 01 high-contrast scientific colormaps
     _plot_annular_field(axes[0, 0], coords_mm, elems_cem, data["scco2_d"],
-                        "inferno", 0.0, 1.0, "(a) scCO$_2$: Phase-Field Damage $d$", "$d$ [-]")
+                        "coolwarm", 0.0, 1.0, "(a) scCO$_2$: Phase-Field Damage $d$", "$d$ [-]")
     _plot_annular_field(axes[0, 1], coords_mm, elems_cem, data["scco2_CC"],
-                        "YlGnBu", 0.0, 11.0, "(b) scCO$_2$: Calcite $s_{\\rm CC}$", "[kmol/m$^3$]")
+                        "RdYlBu_r", 0.0, 11.0, "(b) scCO$_2$: Calcite $s_{\\rm CC}$", "[kmol/m$^3$]")
     _plot_annular_field(axes[0, 2], coords_mm, elems_cem, data["scco2_E"],
-                        "viridis", 3.0, 23.0, "(c) scCO$_2$: Modulus $E$", "$E$ [GPa]")
+                        "Spectral_r", 3.0, 23.0, "(c) scCO$_2$: Modulus $E$", "$E$ [GPa]")
 
     # Row 2: Acidic CO2-Brine (Leaching-Driven Breach)
     _plot_annular_field(axes[1, 0], coords_mm, elems_cem, data["brine_d"],
-                        "inferno", 0.0, 1.0, "(d) CO$_2$-Brine: Phase-Field Damage $d$", "$d$ [-]")
+                        "coolwarm", 0.0, 1.0, "(d) CO$_2$-Brine: Phase-Field Damage $d$", "$d$ [-]")
     _plot_annular_field(axes[1, 1], coords_mm, elems_cem, data["brine_phi"],
-                        "magma_r", 0.14, 0.56, "(e) CO$_2$-Brine: Porosity $\\phi$", "$\\phi$ [-]")
+                        "YlOrRd", 0.14, 0.56, "(e) CO$_2$-Brine: Porosity $\\phi$", "$\\phi$ [-]")
     _plot_annular_field(axes[1, 2], coords_mm, elems_cem, data["brine_E"],
-                        "viridis", 3.0, 23.0, "(f) CO$_2$-Brine: Modulus $E$", "$E$ [GPa]")
+                        "Spectral_r", 3.0, 23.0, "(f) CO$_2$-Brine: Modulus $E$", "$E$ [GPa]")
 
     _save(fig, "fig3_2d_annular_fields")
 
