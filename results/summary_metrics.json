@@ -1,0 +1,136 @@
+{
+  "total_runtime_s": 411.2,
+  "study1_validation": {
+    "kutchko_brine_rmse_mm": 0.03790385920211435,
+    "kutchko_scco2_rmse_mm": 0.07826787556588778,
+    "brine_30yr_sim_mm": 1.2219286583247693,
+    "scco2_30yr_sim_mm": 1.4280531342806897,
+    "brine_365d_min_phi": 0.19773089163196442,
+    "brine_365d_max_phi": 0.43516015768908445,
+    "brine_365d_max_E_GPa": 21.93446521355741,
+    "brine_365d_min_E_GPa": 4.382469466379035,
+    "huerta_walsh_accuracy": 1.0,
+    "huerta_walsh_n": 12
+  },
+  "study2_ablation": {
+    "h_min_over_ell": 0.23515066983048155,
+    "n_nodes_hr": 1575,
+    "n_elems_hr": 1496,
+    "cases": [
+      {
+        "case": "Pure Mechanics",
+        "delta_P_int_MPa": 4.2,
+        "delta_P_well_MPa": 14.0,
+        "regime": "Self-Sealing",
+        "final_a_ratio": 0.1449260718943448,
+        "final_w_mech_um": 13.386452797831561,
+        "final_w_eff_um": 10.647831091911613,
+        "final_k_eff_uD": 122.34672611499639,
+        "peak_sigma_theta_MPa": 4.040628816458086,
+        "min_CSH_frac": 1.0,
+        "max_CC_kmol": 0.0
+      },
+      {
+        "case": "Cyclic Fatigue Only",
+        "delta_P_int_MPa": 4.2,
+        "delta_P_well_MPa": 14.0,
+        "regime": "Self-Sealing",
+        "final_a_ratio": 0.24967634737106034,
+        "final_w_mech_um": 13.200479995094794,
+        "final_w_eff_um": 9.373928844529496,
+        "final_k_eff_uD": 167.14248550189794,
+        "peak_sigma_theta_MPa": 4.040628816458086,
+        "min_CSH_frac": 1.0,
+        "max_CC_kmol": 0.0
+      },
+      {
+        "case": "Closed scCO2 (Self-Sealing)",
+        "delta_P_int_MPa": 4.2,
+        "delta_P_well_MPa": 14.0,
+        "regime": "Arrested Microcracking",
+        "final_a_ratio": 0.44168472048645535,
+        "final_w_mech_um": 11.902969794483443,
+        "final_w_eff_um": 8.683832196298205,
+        "final_k_eff_uD": 227.32088269088217,
+        "peak_sigma_theta_MPa": 18.374326114300125,
+        "min_CSH_frac": 3.676682931949669e-202,
+        "max_CC_kmol": 11.12331327171402
+      },
+      {
+        "case": "Acidic CO2-Brine (Leaching)",
+        "delta_P_int_MPa": 4.2,
+        "delta_P_well_MPa": 14.0,
+        "regime": "Breach",
+        "final_a_ratio": 1.0,
+        "final_w_mech_um": 27.56343453283303,
+        "final_w_eff_um": 17.49050859762158,
+        "final_k_eff_uD": 2979.634453492677,
+        "peak_sigma_theta_MPa": 11.36212371601326,
+        "min_CSH_frac": 4.9616600622453277e-247,
+        "max_CC_kmol": 8.613388852190143
+      }
+    ]
+  },
+  "study4_regime_map": {
+    "n_runs": 56,
+    "regime_counts": {
+      "Breach": 37,
+      "Arrested Microcracking": 11,
+      "Self-Sealing": 8
+    }
+  },
+  "study5_mesh": [
+    {
+      "mesh_level": "Coarse",
+      "nr_cem": 18,
+      "nt": 18,
+      "n_nodes": 475,
+      "h_min_mm": 1.1596725718613088,
+      "h_min_over_ell": 0.483196904942212,
+      "scco2_a_ratio": 0.7004528207250852,
+      "scco2_k_uD": 268.43033802186557,
+      "brine_a_ratio": 1.0,
+      "brine_k_uD": 75668.44519997679,
+      "wall_time_s": 4.706938099989202
+    },
+    {
+      "mesh_level": "Medium",
+      "nr_cem": 26,
+      "nt": 26,
+      "n_nodes": 918,
+      "h_min_mm": 0.7908382227190536,
+      "h_min_over_ell": 0.329515926132939,
+      "scco2_a_ratio": 0.548634613423479,
+      "scco2_k_uD": 286.2573079556353,
+      "brine_a_ratio": 1.0,
+      "brine_k_uD": 23430.907835461192,
+      "wall_time_s": 10.029161600046791
+    },
+    {
+      "mesh_level": "Fine (Baseline)",
+      "nr_cem": 36,
+      "nt": 34,
+      "n_nodes": 1575,
+      "h_min_mm": 0.5643616075931557,
+      "h_min_over_ell": 0.23515066983048155,
+      "scco2_a_ratio": 0.46984177370554525,
+      "scco2_k_uD": 218.68866169945724,
+      "brine_a_ratio": 1.0,
+      "brine_k_uD": 17317.740950331656,
+      "wall_time_s": 18.6568046999746
+    },
+    {
+      "mesh_level": "Ultra-Fine",
+      "nr_cem": 46,
+      "nt": 42,
+      "n_nodes": 2451,
+      "h_min_mm": 0.4380478432907814,
+      "h_min_over_ell": 0.18251993470449226,
+      "scco2_a_ratio": 0.4039982425506264,
+      "scco2_k_uD": 126.26762656256197,
+      "brine_a_ratio": 1.0,
+      "brine_k_uD": 4674.824137116201,
+      "wall_time_s": 31.306043500022497
+    }
+  ]
+}
