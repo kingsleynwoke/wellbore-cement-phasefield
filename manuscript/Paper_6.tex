@@ -1,42 +1,82 @@
-\documentclass[5p,twocolumn,times,authoryear]{elsarticle}
-
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{graphicx}
-\usepackage{booktabs}
-\usepackage{multirow}
-\usepackage{xcolor}
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=16.5mm,top=18mm,bottom=18mm,headheight=12pt,headsep=5.5mm,footskip=9.5mm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathptmx,graphicx,booktabs,multirow,array,xcolor,titlesec,fancyhdr,caption,microtype}
+\usepackage[authoryear,round]{natbib}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
-\usepackage[hidelinks,pdfauthor={Kingsley C. Nwokebirinwa, Dirk Peschka},pdftitle={Coupled chemo-mechanical phase-field modeling of subsurface CO2 and H2 storage wellbore cement}]{hyperref}
-\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{hyperref}
+
+\definecolor{sea}{HTML}{156481}
+\definecolor{ink}{HTML}{172631}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea,
+  pdftitle={Coupled chemo-mechanical phase-field modeling of carbonation self-sealing, leaching degradation, and cyclic fracture in subsurface CO2 and H2 storage wellbore cement},
+  pdfauthor={Kingsley C. Nwokebirinwa and Dirk Peschka}}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape K.C. Nwokebirinwa and D. Peschka}
+\fancyhead[R]{\footnotesize\itshape Coupled chemo-mechanical phase-field modeling of subsurface CO$_2$ and H$_2$ wellbore cement}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{start}{\fancyhf{}\fancyfoot[L]{\footnotesize\itshape Preprint submitted to Cement and Concrete Research}\fancyfoot[R]{\small\thepage}\renewcommand{\footrulewidth}{.35pt}}
+
+\titleformat{\section}{\normalfont\fontsize{11}{12.5}\selectfont\bfseries}{\thesection.}{.45em}{}
+\titleformat{\subsection}{\normalfont\itshape}{\thesubsection.}{.42em}{}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 1pt}{5pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt}{3.5pt}
+\captionsetup{hypcap=false,font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false,skip=4pt}
+\captionsetup[figure]{name=Fig.}
+\setlength\parindent{1em}
+\setlength\columnsep{6.5mm}
+\setlength\textfloatsep{10pt plus 2pt minus 2pt}
+\setlength\dbltextfloatsep{10pt plus 2pt minus 2pt}
+\renewcommand{\dbltopfraction}{.88}
+\renewcommand{\topfraction}{.88}
+\renewcommand{\textfraction}{.09}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\emergencystretch}{1.4em}
+\widowpenalty=7000 \clubpenalty=6500
 
 \graphicspath{{../figures/}{./figures/}{./}}
 
-\journal{Cement and Concrete Research}
-
 \begin{document}
+\lefthyphenmin=2\relax \righthyphenmin=3\relax
+\hyphenpenalty=150 \doublehyphendemerits=50000
+\finalhyphendemerits=50000 \brokenpenalty=10000
 
-\begin{frontmatter}
-
-\title{Coupled chemo-mechanical phase-field modeling of carbonation self-sealing, leaching degradation, and cyclic fracture in subsurface \texorpdfstring{CO$_2$}{CO2} and \texorpdfstring{H$_2$}{H2} storage wellbore cement}
-
-\author[wias,tub]{Kingsley C.\ Nwokebirinwa\corref{cor1}}
-\ead{chimezienwok@gmail.com}
-\author[wias]{Dirk Peschka}
-
-\cortext[cor1]{Corresponding author.}
-\address[wias]{Weierstrass Institute for Applied Analysis and Stochastics (WIAS), Mohrenstra{\ss}e 39, 10117 Berlin, Germany}
-\address[tub]{Institute of Mathematics, Technische Universit{\"a}t Berlin, Stra{\ss}e des 17.\ Juni 136, 10623 Berlin, Germany}
-
-\begin{abstract}
+\twocolumn[{
+\begingroup\parindent=0pt
+{\raggedright\fontsize{17.8}{20.8}\selectfont Coupled chemo-mechanical phase-field modeling of carbonation self-sealing, leaching degradation, and cyclic fracture in subsurface CO$_2$ and H$_2$ storage wellbore cement
+\par}
+\vspace{9pt}
+{\large Kingsley C. Nwokebirinwa$^{\mathrm{a,b,*}}$, Dirk Peschka$^{\mathrm{a}}$\par}
+\vspace{5pt}
+{\small\itshape $^{\mathrm{a}}$ Weierstrass Institute for Applied Analysis and Stochastics (WIAS), Berlin, Germany\\
+$^{\mathrm{b}}$ Technische Universit\"at Berlin, Berlin, Germany\par}
+\vspace{4pt}
+{\small $^{*}$ \textit{Corresponding author:}\quad
+\href{mailto:chimezienwok@gmail.com}{chimezienwok@gmail.com} (K.C. Nwokebirinwa);\quad
+\href{mailto:dirk.peschka@wias-berlin.de}{dirk.peschka@wias-berlin.de} (D. Peschka)\par}
+\vspace{7pt}\hrule height .45pt\vspace{6pt}
+\begin{minipage}[t]{.247\textwidth}
+{\small\textls[125]{ARTICLE INFO}}\par\vspace{5pt}\hrule\vspace{6pt}
+\small\textit{Keywords}\\
+Wellbore cement integrity\\
+Phase-field fracture\\
+Carbonation and leaching\\
+Chemo-mechanical coupling\\
+Carbon capture and storage\\
+Underground H$_2$ storage
+\end{minipage}\hfill
+\begin{minipage}[t]{.713\textwidth}
+{\small\textls[125]{ABSTRACT}}\par\vspace{5pt}\hrule\vspace{6pt}
+\fontsize{9.1}{10.6}\selectfont
 Long-term zonal isolation in geological carbon capture and storage (CCS) and underground hydrogen storage (UHS) wells relies on the Portland cement sheath sealing the annulus between steel casing and host caprock. While laboratory studies on intact American Petroleum Institute (API) Class~H cement show that $\mathrm{CaCO_3}$ precipitation slows matrix carbonation to ${\sim}1.0\text{--}1.7\text{ mm}$ over 30 years, real storage wells experience cyclic injection--withdrawal pressure swings, anisotropic in-situ stresses, and pre-existing micro-cracks where reactive transport and fracture interact bidirectionally. Here we formulate and validate a two-dimensional (2D) coupled chemo-mechanical phase-field finite-element framework on a graded wellbore annulus (steel casing, 25.4~mm Class~H cement sheath, and shale caprock). The model couples three-stage reactive transport ($\mathrm{Ca(OH)_2}$ carbonation, $\mathrm{CaCO_3}$ acid-brine dissolution, and $\mathrm{C\text{-}S\text{-}H}$ decalcification) with exact molar-volume porosity evolution, two-way crack-enhanced diffusivity competing against calcite self-sealing, chemical shrinkage eigenstrains, Miehe spectral tension--compression splitting, AT1 phase-field fracture, Carrara cyclic fatigue degradation, and Poiseuille cubic-law axial permeability integrated directly from finite-element crack opening displacements. Without empirical curve-fitting, the reactive-transport sub-model reproduces Kutchko et al.\ (2008) Class~H alteration depths at $50\,^\circ\mathrm{C}$ and $30.3\text{ MPa}$ with root-mean-square errors of $0.038\text{ mm}$ ($\mathrm{CO_2}$-saturated brine) and $0.078\text{ mm}$ (supercritical $\mathrm{CO_2}$), captures the characteristic three-zone mineralogical and Young's modulus profile ($+22\%$ stiffening in the dense carbonate band versus $-76\%$ softening in the leached silica rim), and classifies $12/12$ ($100\%$) published fractured-cement self-sealing versus widening experiments. On the full 2D annulus under realistic seasonal storage cycling ($\Delta P_{\rm int} = 4.2\text{ MPa}$, equivalent to $14.0\text{ MPa}$ tubing swing), closed supercritical $\mathrm{CO_2}$ carbonation narrows hydraulic crack aperture to $8.7\,\mu\mathrm{m}$ and arrests crack growth at $a/H_{\rm cem}=0.44$ ($k_{\rm eq,ax}=227\,\mu\mathrm{D}$), whereas acidic $\mathrm{CO_2}$-brine leaching drives crack-tip $\mathrm{C\text{-}S\text{-}H}$ dissolution to full-sheath breach ($a/H_{\rm cem}=1.00$, $k_{\rm eq,ax}=2{,}980\,\mu\mathrm{D}$, $13\times$ higher). Across a 56-simulation parametric sweep, we collapse 30-year sheath integrity onto a universal dimensionless phase diagram in chemo-sealing Damk{\"o}hler index $\mathrm{Da}_{\rm chem}$ and cyclic driving ratio $\Lambda_{\rm cyc}$, showing that acidic leaching cuts the critical breach overpressure by $2.5\times$ compared to closed $\mathrm{scCO_2}$ ($3.0$ vs.\ $7.5\text{ MPa}$) and that high-frequency UHS cycling ($24\text{ cycles/yr}$) shortens time-to-breach by $36\%$ relative to annual cycling.
-\end{abstract}
-
-\begin{keyword}
-Wellbore cement integrity \sep Phase-field fracture \sep Carbonation and leaching \sep Chemo-mechanical coupling \sep Carbon capture and storage (CCS) \sep Underground hydrogen storage (UHS)
-\end{keyword}
-
-\end{frontmatter}
+\end{minipage}
+\par\vspace{7pt}\hrule height .45pt\vspace{6pt}
+\endgroup
+}]
+\thispagestyle{start}
 
 % ==============================================================================
 \section{Introduction}
