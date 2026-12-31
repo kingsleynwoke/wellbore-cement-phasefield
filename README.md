@@ -1,3 +1,5 @@
+> **Archived version.** Kept as a record of the earlier paper. The paper is being revised. Its main crack result changes on finer meshes, so the crack depth and permeability values below should not be used yet. See the [main branch](https://github.com/kingsleynwoke/wellbore-cement-phasefield).
+
 # Coupled Chemo-Mechanical Phase-Field Modeling of Subsurface CO₂ and H₂ Storage Wellbore Cement
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kingsleynwoke/wellbore-cement-phasefield/blob/main/notebooks/colab_runner.ipynb)
